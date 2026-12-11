@@ -34,6 +34,7 @@ export function ContactSection({
     >
       <SectionHeading
         as={heading}
+        immediate={leadPage || heading === "h1"}
         eyebrow={leadPage ? "Growth Consultation" : "Contact"}
         title={leadPage ? "LET'S GROW TOGETHER" : "Ready to give your vision a direction?"}
         intro={

@@ -4,6 +4,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("DejaVu Sans");
+  font-weight: 400 500;
+  font-style: normal;
+  size-adjust: 112%;
+  ascent-override: 86.4%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arial");
+  font-weight: 600 800;
+  font-style: normal;
+  size-adjust: 112%;
+  ascent-override: 86.4%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
 /*
  * GROVISION design system.
  * Palette: Deep Navy #0D2B4A, Warm Gold #C9A66B, Warm Beige #F7EDE1, Ivory #FFFAF5.
@@ -45,8 +67,8 @@
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-deep: var(--whatsapp-deep);
 
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Montserrat Fallback", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: 0 1px 2px oklch(0.28 0.07 249 / 6%), 0 12px 32px -18px oklch(0.28 0.07 249 / 22%);
   --shadow-lift: 0 2px 4px oklch(0.28 0.07 249 / 8%), 0 26px 48px -22px oklch(0.28 0.07 249 / 32%);

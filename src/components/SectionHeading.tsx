@@ -9,6 +9,7 @@ type SectionHeadingProps = {
   align?: "left" | "center";
   tone?: "default" | "inverted";
   as?: "h1" | "h2" | "h3";
+  immediate?: boolean;
   className?: string;
 };
 
@@ -19,9 +20,46 @@ export function SectionHeading({
   align = "left",
   tone = "default",
   as: Tag = "h2",
+  immediate,
   className,
 }: SectionHeadingProps) {
   const centered = align === "center";
+  const skipReveal = immediate ?? Tag === "h1";
+  const eyebrowEl = eyebrow ? (
+    <p
+      className={cn(
+        "eyebrow flex items-center gap-3",
+        centered && "justify-center",
+        tone === "inverted" ? "text-gold-soft" : "text-gold",
+      )}
+    >
+      <span aria-hidden="true" className="h-px w-8 bg-current opacity-60" />
+      {eyebrow}
+    </p>
+  ) : null;
+  const titleEl = (
+    <Tag
+      className={cn(
+        "mt-4 font-bold leading-[1.1]",
+        Tag === "h1"
+          ? "text-[2rem] sm:text-5xl lg:text-6xl"
+          : "text-[1.75rem] sm:text-4xl lg:text-[2.75rem]",
+      )}
+    >
+      {title}
+    </Tag>
+  );
+  const introEl = intro ? (
+    <div
+      className={cn(
+        "mt-5 text-base leading-relaxed sm:text-lg",
+        tone === "inverted" ? "text-ivory/75" : "text-muted-foreground",
+      )}
+    >
+      {intro}
+    </div>
+  ) : null;
+
   return (
     <div
       className={cn(
@@ -31,44 +69,9 @@ export function SectionHeading({
         className,
       )}
     >
-      {eyebrow && (
-        <Reveal>
-          <p
-            className={cn(
-              "eyebrow flex items-center gap-3",
-              centered && "justify-center",
-              tone === "inverted" ? "text-gold-soft" : "text-gold",
-            )}
-          >
-            <span aria-hidden="true" className="h-px w-8 bg-current opacity-60" />
-            {eyebrow}
-          </p>
-        </Reveal>
-      )}
-      <Reveal delay={60}>
-        <Tag
-          className={cn(
-            "mt-4 font-bold leading-[1.1]",
-            Tag === "h1"
-              ? "text-[2rem] sm:text-5xl lg:text-6xl"
-              : "text-[1.75rem] sm:text-4xl lg:text-[2.75rem]",
-          )}
-        >
-          {title}
-        </Tag>
-      </Reveal>
-      {intro && (
-        <Reveal delay={120}>
-          <div
-            className={cn(
-              "mt-5 text-base leading-relaxed sm:text-lg",
-              tone === "inverted" ? "text-ivory/75" : "text-muted-foreground",
-            )}
-          >
-            {intro}
-          </div>
-        </Reveal>
-      )}
+      {eyebrowEl && (skipReveal ? eyebrowEl : <Reveal>{eyebrowEl}</Reveal>)}
+      {skipReveal ? titleEl : <Reveal delay={60}>{titleEl}</Reveal>}
+      {introEl && (skipReveal ? introEl : <Reveal delay={120}>{introEl}</Reveal>)}
     </div>
   );
 }
